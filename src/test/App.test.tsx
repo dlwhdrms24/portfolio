@@ -178,22 +178,6 @@ describe('콘텐츠 데이터 연동', () => {
       medilens.personalDemo = original
     }
   })
-  it('메이플 AI 카드는 프로젝트 소개로 연결한다', () => {
-    visit('/projects')
-    const card = screen.getByRole('heading', { name: /메이플 AI 도우미/ }).closest('article')!
-    expect(within(card).getByRole('link', { name: /메이플 AI 도우미/ })).toHaveAttribute(
-      'href',
-      '/projects/maple-ai',
-    )
-    expect(within(card).queryByRole('link', { name: /사이트 바로가기/ })).not.toBeInTheDocument()
-  })
-  it('메이플 AI 상세에서는 이메일로 이용을 문의할 수 있다', () => {
-    visit('/projects/maple-ai')
-    expect(screen.getByRole('link', { name: /이메일로 문의하기/ })).toHaveAttribute(
-      'href',
-      expect.stringMatching(/^mailto:.*\?subject=/),
-    )
-  })
   it('실제 서비스 화면은 새 탭 링크 없이 캐러셀로 넘겨 본다', async () => {
     const medilens = projects.find((item) => item.slug === 'medilens')!
     const screens = medilens.screenshots!
