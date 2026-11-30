@@ -154,6 +154,7 @@ export const projects: Project[] = [
     type: '개인 프로젝트',
     role: '화면 구현 및 외부 API 연동',
     purpose:
+      '백준 사이트가 문을 닫는다는 소식을 들었고, 여러 언어로 작성한 코드를 어떻게 컴파일·실행해 정답을 판정하는지 궁금해 직접 만들어 보게 되었습니다. 여기에 AI 시대에 문제 풀이를 어떻게 활용하면 좋을지 고민하다가, AI가 원하는 주제의 문제를 만들어 주는 아이디어를 더했습니다.\n\n' +
       '원하는 주제의 알고리즘 문제를 생성하고 웹에서 코드를 작성·실행한 뒤 테스트 케이스별 결과를 확인하는 흐름을 구현한 개인 프로젝트입니다.',
     technologies: ['React', 'JavaScript', 'Vite', 'React Router', 'Gemini API', 'JDoodle API'],
     featured: true,
