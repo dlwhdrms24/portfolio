@@ -241,6 +241,17 @@ export function ProjectDetailPage() {
           ))}
         </section>
       )}
+      {project.limitations && project.limitations.items.length > 0 && (
+        <section>
+          <SectionHeading title="한계점" />
+          <ul className="body-list">
+            {project.limitations.items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          {project.limitations.note && <p className="prose">{project.limitations.note}</p>}
+        </section>
+      )}
       {project.retrospective && (
         <section>
           <SectionHeading title="배운 점과 다음 과제" />

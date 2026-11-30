@@ -241,7 +241,8 @@ export const projects: Project[] = [
     type: '개인 프로젝트',
     role: '웹 화면 및 다운로드 API 구현',
     purpose:
-      'Bing에서 마음에 드는 사진을 찾고도 원하는 해상도로 저장하기가 불편했습니다. 사진 링크를 붙여 넣거나 오늘의 사진을 불러온 뒤, 화면 크기에 맞는 JPG로 저장할 수 있는 도구를 만들었습니다.',
+      'Windows의 자동 추천 배경화면이 어떻게 이미지를 받아와 배경화면으로 띄우는지 궁금했습니다. 이미지를 받아온다는 것은 저장하기도 쉽다는 뜻일 텐데, 막상 마음에 드는 사진을 저장하기는 불편해서 직접 만들게 되었습니다.\n\n' +
+      '사진 링크를 붙여 넣거나 오늘의 사진을 불러온 뒤, 화면 크기에 맞는 JPG로 저장할 수 있는 웹 도구입니다.',
     technologies: ['HTML', 'CSS', 'JavaScript', 'Node.js 22', 'Docker', 'Nginx'],
     featured: true,
     cover: {
@@ -249,7 +250,6 @@ export const projects: Project[] = [
       alt: 'Bing 사진 미리보기와 해상도 선택, JPG 다운로드 버튼이 있는 배경화면 다운로더 화면',
       caption: 'Bing 배경화면 미리보기와 JPG 다운로드',
     },
-    demoUrl: 'https://3geun.com/bing-wallpaper/',
     features: [
       {
         title: '사진 찾기',
@@ -267,6 +267,14 @@ export const projects: Project[] = [
         '브라우저가 Node.js API에 사진을 요청하면 서버가 Bing 사진 목록이나 이미지 응답을 가져옵니다. Bing에 가로·세로를 전달해 크기를 조정하고, 받은 JPG를 브라우저로 전송합니다.',
     },
     problems: [],
+    limitations: {
+      items: [
+        '이미지 주소만으로 사진을 가져오는 방식에는 한계가 있었습니다.',
+        '접속하는 나라에 따라 Bing이 보여 주는 사진이 달라지는 것으로 보입니다.',
+        '한 주소 안에 여러 사진이 슬라이드 형식으로 들어 있어, 사용자가 어떤 사진을 저장하고 싶은지 알 수 없는 문제가 생겼습니다.',
+      ],
+      note: '이 문제들을 어떻게 해결할지 아직 고민하고 있습니다.',
+    },
     links: [],
   },
 ]

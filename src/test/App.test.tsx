@@ -149,6 +149,22 @@ describe('콘텐츠 데이터 연동', () => {
     delete profile.resumePdf
     Object.assign(profile, publishedProfile)
   })
+  it('Bing Wallpaper 카드는 소개 페이지로 가고 한계점을 보여준다', async () => {
+    visit('/projects')
+    const card = screen
+      .getAllByRole('article')
+      .find((article) =>
+        within(article).queryByRole('link', { name: 'Bing Wallpaper Downloader' }),
+      )!
+    expect(within(card).getByRole('link', { name: 'Bing Wallpaper Downloader' })).toHaveAttribute(
+      'href',
+      '/projects/bing-wallpaper',
+    )
+    await userEvent.click(within(card).getByRole('link', { name: 'Bing Wallpaper Downloader' }))
+    expect(screen.getByRole('heading', { name: '한계점' })).toBeInTheDocument()
+    expect(screen.getByText(/접속하는 나라에 따라/)).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /사이트 바로가기/ })).not.toBeInTheDocument()
+  })
   it('프로젝트 목록에서 MediLens를 먼저 표시하고 서버·DB 상세로 연결한다', async () => {
     visit('/projects')
     const cards = screen.getAllByRole('article')

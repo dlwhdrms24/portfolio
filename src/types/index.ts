@@ -93,6 +93,8 @@ export interface Project {
   features: ProjectFeature[]
   architecture?: { description: string; image?: ProjectImage; dataFlow?: string[] }
   problems: ProjectProblem[]
+  /** 아직 풀지 못한 한계. note 에는 현재 상황(예: 해결 방법을 고민 중)을 적는다. */
+  limitations?: { items: string[]; note?: string }
   retrospective?: { learned: string[]; improvements: string[] }
   links: ProjectLink[]
 }
